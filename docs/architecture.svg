@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title description">
+  <title id="title">Budgeted branch search decides whether to descend or widen, accounts for failed edits and returns the best schedule.</title>
+  <desc id="description">Start with a valid schedule. Descend the tree or widen it with a proposed edit. A feasible edit adds a scored child. A failed attempt consumes budget without adding a child. Update visits along the path, propagate successful rewards and repeat until the budget is spent. Return the best schedule and its path.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="tree" class="glyph"><path d="M24 14v10H7v9m17-9h17v9m-17-9v9"/><rect x="17" y="3" width="14" height="11" rx="3"/><rect x="2" y="33" width="10" height="10" rx="3"/><rect x="19" y="33" width="10" height="10" rx="3"/><rect x="36" y="33" width="10" height="10" rx="3"/></g>
+    <g id="pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="758" rx="24"/>
+  <g class="neutral"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 339V348q0 10 -10 10H278q-10 0 -10 10V373" class="line"/><path d="M262 369h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M480 339V348q0 10 10 10H682q10 0 10 10V373" class="line"/><path d="M686 369h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 471V480q0 10 10 10H470q10 0 10 10V505" class="line"/><path d="M474 501h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M692 471V480q0 10 -10 10H490q-10 0 -10 10V505" class="line"/><path d="M474 501h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 603V637" class="line"/><path d="M474 633h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M93 558H48q-15 0 -15 -15V197q0 -15 15 -15H85" class="line return"/><path d="M81 176v12l11 -6Z" fill="currentColor"/><g transform="translate(33 370) rotate(-90)"><rect class="page" x="-76.2" y="-14" width="152.4" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Budget remains</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="60" r="27"/><use xlink:href="#list" transform="translate(191 43) scale(0.71)"/><text x="511" y="68" class="main" font-size="25" >Validate the initial schedule</text></g>
+  <g class="green"><rect class="box" x="95" y="138" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="182" r="27"/><use xlink:href="#tree" transform="translate(124 165) scale(0.71)"/><text x="511" y="178" class="title" font-size="23" >Select a branch</text><text x="511" y="204" class="body" font-size="19" >Descend through eligible children until the search chooses to widen.</text></g>
+  <g class="violet"><rect class="box" x="128" y="270" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="304" r="27"/><use xlink:href="#pen" transform="translate(157 287) scale(0.71)"/><text x="511" y="312" class="title" font-size="23" >Propose one schedule edit</text></g>
+  <g class="green"><rect class="box" x="72" y="382" width="392" height="88" rx="16"/><circle class="well" cx="118" cy="426" r="27"/><use xlink:href="#check" transform="translate(101 409) scale(0.71)"/><text x="299" y="422" class="title" font-size="23" >Feasible</text><text x="299" y="448" class="body" font-size="19" >Add a child and record its score.</text></g>
+  <g class="amber"><rect class="box" x="496" y="382" width="392" height="88" rx="16"/><circle class="well" cx="542" cy="426" r="27"/><use xlink:href="#stop" transform="translate(525 409) scale(0.71)"/><text x="723" y="422" class="title" font-size="23" >Infeasible</text><text x="723" y="448" class="body" font-size="19" >Count the failed attempt only.</text></g>
+  <g class="green"><rect class="box" x="95" y="514" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="558" r="27"/><use xlink:href="#bars" transform="translate(124 541) scale(0.71)"/><text x="511" y="554" class="title" font-size="23" >Update visits along the selected path</text><text x="511" y="580" class="body" font-size="19" >Propagate successful rewards to the selected node and its ancestors.</text></g>
+  <g class="ink"><rect class="box" x="162" y="646" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="690" r="27"/><use xlink:href="#rank" transform="translate(191 673) scale(0.71)"/><text x="511" y="686" class="main" font-size="25" >Return the best schedule and path</text><text x="511" y="712" class="body" font-size="19" >Stop when the attempt budget is exhausted.</text></g>
+</svg>
