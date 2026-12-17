@@ -1,47 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="930" viewBox="0 0 960 930" role="img" aria-labelledby="title description">
   <title id="title">Budgeted branch search decides whether to descend or widen, accounts for failed edits and returns the best schedule.</title>
   <desc id="description">Start with a valid schedule. Descend the tree or widen it with a proposed edit. A feasible edit adds a scored child. A failed attempt consumes budget without adding a child. Update visits along the path, propagate successful rewards and repeat until the budget is spent. Return the best schedule and its path.</desc>
-  <defs>
-    <style>
-      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
-      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
-      .neutral {color:var(--line)} .ink {color:var(--end)}
-      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
-      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
-      .return {stroke-dasharray:7 7}
-      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
-      .well {fill:currentColor;fill-opacity:.1}
-      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
-      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
-      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
-      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
-      @media (prefers-color-scheme:dark) {
-        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
-        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
-      }
-    </style>
-    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
-    <g id="tree" class="glyph"><path d="M24 14v10H7v9m17-9h17v9m-17-9v9"/><rect x="17" y="3" width="14" height="11" rx="3"/><rect x="2" y="33" width="10" height="10" rx="3"/><rect x="19" y="33" width="10" height="10" rx="3"/><rect x="36" y="33" width="10" height="10" rx="3"/></g>
-    <g id="pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
-    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
-    <g id="stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
-    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
-    <g id="rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
-  </defs>
-  <rect class="page outline" x="1" y="1" width="958" height="758" rx="24"/>
-  <g class="neutral"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
-  <g class="neutral"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
-  <g class="green"><path d="M480 339V348q0 10 -10 10H278q-10 0 -10 10V373" class="line"/><path d="M262 369h12l-6 10Z" fill="currentColor"/></g>
-  <g class="amber"><path d="M480 339V348q0 10 10 10H682q10 0 10 10V373" class="line"/><path d="M686 369h12l-6 10Z" fill="currentColor"/></g>
-  <g class="green"><path d="M268 471V480q0 10 10 10H470q10 0 10 10V505" class="line"/><path d="M474 501h12l-6 10Z" fill="currentColor"/></g>
-  <g class="amber"><path d="M692 471V480q0 10 -10 10H490q-10 0 -10 10V505" class="line"/><path d="M474 501h12l-6 10Z" fill="currentColor"/></g>
-  <g class="neutral"><path d="M480 603V637" class="line"/><path d="M474 633h12l-6 10Z" fill="currentColor"/></g>
-  <g class="blue"><path d="M93 558H48q-15 0 -15 -15V197q0 -15 15 -15H85" class="line return"/><path d="M81 176v12l11 -6Z" fill="currentColor"/><g transform="translate(33 370) rotate(-90)"><rect class="page" x="-76.2" y="-14" width="152.4" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Budget remains</text></g></g>
-  <g class="ink"><rect class="box" x="162" y="26" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="60" r="27"/><use xlink:href="#list" transform="translate(191 43) scale(0.71)"/><text x="511" y="68" class="main" font-size="25" >Validate the initial schedule</text></g>
-  <g class="green"><rect class="box" x="95" y="138" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="182" r="27"/><use xlink:href="#tree" transform="translate(124 165) scale(0.71)"/><text x="511" y="178" class="title" font-size="23" >Select a branch</text><text x="511" y="204" class="body" font-size="19" >Descend through eligible children until the search chooses to widen.</text></g>
-  <g class="violet"><rect class="box" x="128" y="270" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="304" r="27"/><use xlink:href="#pen" transform="translate(157 287) scale(0.71)"/><text x="511" y="312" class="title" font-size="23" >Propose one schedule edit</text></g>
-  <g class="green"><rect class="box" x="72" y="382" width="392" height="88" rx="16"/><circle class="well" cx="118" cy="426" r="27"/><use xlink:href="#check" transform="translate(101 409) scale(0.71)"/><text x="299" y="422" class="title" font-size="23" >Feasible</text><text x="299" y="448" class="body" font-size="19" >Add a child and record its score.</text></g>
-  <g class="amber"><rect class="box" x="496" y="382" width="392" height="88" rx="16"/><circle class="well" cx="542" cy="426" r="27"/><use xlink:href="#stop" transform="translate(525 409) scale(0.71)"/><text x="723" y="422" class="title" font-size="23" >Infeasible</text><text x="723" y="448" class="body" font-size="19" >Count the failed attempt only.</text></g>
-  <g class="green"><rect class="box" x="95" y="514" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="558" r="27"/><use xlink:href="#bars" transform="translate(124 541) scale(0.71)"/><text x="511" y="554" class="title" font-size="23" >Update visits along the selected path</text><text x="511" y="580" class="body" font-size="19" >Propagate successful rewards to the selected node and its ancestors.</text></g>
-  <g class="ink"><rect class="box" x="162" y="646" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="690" r="27"/><use xlink:href="#rank" transform="translate(191 673) scale(0.71)"/><text x="511" y="686" class="main" font-size="25" >Return the best schedule and path</text><text x="511" y="712" class="body" font-size="19" >Stop when the attempt budget is exhausted.</text></g>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+    .inverse.detail { fill: #253c59; }
+    .page { fill: #101b2a; } .tag {fill: currentColor;}
+  </style>
+  <rect x="1" y="1" width="958" height="928" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <g color="#c1d4ea"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#c1d4ea"><path d="M480 312V346" class="line"/><path d="M474 342h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#57e0cb"><path d="M480 424V433q0 10 -10 10H278q-10 0 -10 10V458" class="line"/><path d="M262 454h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#ffad79"><path d="M480 424V433q0 10 10 10H682q10 0 10 10V458" class="line"/><path d="M686 454h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#57e0cb"><path d="M268 641V650q0 10 10 10H470q10 0 10 10V675" class="line"/><path d="M474 671h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#ffad79"><path d="M692 641V650q0 10 -10 10H490q-10 0 -10 10V675" class="line"/><path d="M474 671h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#c1d4ea"><path d="M480 773V807" class="line"/><path d="M474 803h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#ffad79"><path d="M93 728H48q-15 0 -15 -15V239.5q0 -15 15 -15H85" class="line return"/><path d="M81 218.5v12l11 -6Z" fill="currentColor"/><g transform="translate(33 455) rotate(-90)"><rect class="page" x="-76.2" y="-14" width="152.4" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17">Budget remains</text></g></g>
+  <g color="#dae8fa"><rect x="162" y="26" width="636" height="68" rx="34" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><g transform="translate(189 41) scale(0.950)" stroke="#12b69e" fill="none" stroke-linecap="round" stroke-width="3.7"><path d="M3 16v8m7-15v22m7-27v32m7-23v14m7-20v26m7-18v10"/></g><text x="518" y="68" class="inverse" font-size="25.7">Validate the initial schedule</text></g>
+  <g color="#57e0cb"><g transform="translate(345 219) scale(1.1250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40H80C118 40 120 12 152 12H188M81 40C118 40 120 68 152 68H188" stroke-width="4"/><path d="M80 40H188" stroke-dasharray="4 5"/><circle cx="81" cy="40" r="10" fill="#101b2a"/><circle cx="81" cy="40" r="5" fill="currentColor" stroke="none"/><rect x="188" y="5" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/><rect x="188" y="33" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/><rect x="188" y="61" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/></g></g><text x="480" y="174" class="hero" font-size="26">Select a branch</text><text x="480" y="200" class="detail" font-size="19.4">Descend through eligible children until the search chooses to widen.</text></g>
+  <g color="#c1d4ea"><rect x="128" y="355" width="704" height="68" rx="15" fill="#203249" stroke="#849db9" stroke-width="1.7"/><g transform="translate(146 373.67) scale(0.3833)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 46H228" stroke-opacity=".45"/><path d="M16 40v12" /><path d="M32 40v12" /><path d="M48 40v12" /><path d="M64 40v12" /><path d="M80 40v12" /><path d="M96 40v12" /><path d="M112 40v12" /><path d="M128 40v12" /><path d="M144 40v12" /><path d="M160 40v12" /><path d="M176 40v12" /><path d="M192 40v12" /><path d="M208 40v12" /><path d="M224 40v12" /><circle cx="120" cy="40" r="32" fill="#101b2a"/><path d="M120 18v22l14 10" stroke-width="4"/><circle cx="120" cy="40" r="4" fill="currentColor" stroke="none"/></g></g><text x="521" y="397" class="main" font-size="23.7">Propose one schedule edit</text></g>
+  <g color="#57e0cb"><g transform="translate(133 548) scale(1.1250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40H228" stroke-opacity=".45"/><circle cx="34" cy="40" r="18" fill="#101b2a"/><path d="M26 40l6 6 11-13" stroke-width="3"/><circle cx="120" cy="40" r="18" fill="#101b2a"/><path d="M112 40l6 6 11-13" stroke-width="3"/><circle cx="206" cy="40" r="18" fill="#101b2a"/><path d="M198 40l6 6 11-13" stroke-width="3"/></g></g><text x="268" y="503" class="hero" font-size="26">Feasible</text><text x="268" y="529" class="detail" font-size="19.4">Add a child and record its score.</text></g>
+  <g color="#ffad79"><g transform="translate(557 548) scale(1.1250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 5L149 16V32Q149 57 120 75Q91 57 91 32V16Z" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M106 37L116 47 135 26" stroke-width="4"/><path d="M40 21h39" stroke-width="4" opacity="0.65"/><path d="M161 21h39" stroke-width="4" opacity="0.65"/><path d="M19 37h60" stroke-width="4" opacity="0.65"/><path d="M161 37h60" stroke-width="4" opacity="0.65"/><path d="M51 53h28" stroke-width="4" opacity="0.65"/><path d="M161 53h28" stroke-width="4" opacity="0.65"/></g></g><text x="692" y="503" class="hero" font-size="26">Infeasible</text><text x="692" y="529" class="detail" font-size="19.4">Count the failed attempt only.</text></g>
+  <g color="#57e0cb"><rect x="95" y="684" width="770" height="88" rx="15" fill="#103633" stroke="#347d74" stroke-width="1.7"/><text x="480" y="724" class="main" font-size="23.7">Update visits along the selected path</text><text x="480" y="750" class="detail" font-size="19.4">Propagate successful rewards to the selected node and its ancestors.</text></g>
+  <g color="#dae8fa"><rect x="162" y="816" width="636" height="88" rx="44" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><g transform="translate(189 841) scale(0.950)" stroke="#3e71bf" fill="none" stroke-linecap="round" stroke-width="3.7"><path d="M3 16v8m7-15v22m7-27v32m7-23v14m7-20v26m7-18v10"/></g><text x="518" y="856" class="inverse" font-size="25.7">Return the best schedule and path</text><text x="518" y="882" class="inverse detail" font-size="19.4">Stop when the attempt budget is exhausted.</text></g>
 </svg>
