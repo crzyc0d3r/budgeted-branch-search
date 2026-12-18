@@ -61,6 +61,41 @@ Fill each internal node to three children before descending. Try unvisited child
 
 The JSON trace is an array of policy reports. Each attempt includes the score scale, ordered decisions, expansion node, created child or null, reward or null, and best score so far. Decisions record the reason, child index, real and virtual scores, fair visit count and sample count where applicable. A budget of zero returns the validated initial plan. The implementation retains complete reward histories for inspection and targets small evaluation budgets.
 
+## Practical Use Cases
+
+Beyond the morning meeting fixture, `budgetsearch.search.run` accepts any immutable candidate tuple (`NamedTuple` entries), proposal callback, and feasibility-gated scoring callback. Three self-contained, offline operational scenarios under `use_cases/` compare ExTS against fixed-width UCT under equal validation budgets:
+
+1. **Multi-Tenant GPU Inference Placement (`use_cases/gpu_cluster_placement.py`)** — Places eight ML inference microservices across five heterogeneous GPU hosts in three availability zones subject to VRAM caps, compute-unit caps, NVLink requirements, and high-availability anti-affinity groups. Exercises `budgetsearch.search.run`, `budgetsearch.policy.Scale`, and `budgetsearch.policy.capacity` to minimize weighted cross-zone pipeline RTT, active hourly cluster cost, and VRAM headroom penalties across high-rejection neighborhood moves (`migrate`, `swap`, `colocate`).
+2. **Canary Release Wave Scheduler (`use_cases/release_rollout_planner.py`)** — Schedules seven interdependent production services across 16 maintenance windows and three deployment tracks (`canary`, `blue_green`, `rolling`) subject to DAG bake-time precedence, service blackout windows, on-call squad exclusivity, per-track concurrency caps, and per-window blast-radius ceilings. Uses `budgetsearch.search.run`, `Scale`, and `capacity` over `shift`, `track`, `swap`, and dependency-`tighten` proposals to reduce makespan, target-window drift, track overhead, and peak risk exposure.
+3. **SLA-Constrained Hybrid Retrieval Pipeline Tuner (`use_cases/rag_pipeline_tuner.py`)** — Tunes seven discrete retrieval and reranking parameters (`chunk_tokens`, `overlap_pct`, `bm25_k`, `dense_k`, `fusion_pct`, `rerank_top_k`, `context_chunks`) on an offline 18-document, 10-query multi-topic IR corpus. Enforces structural bounds and hard p95 latency, context-token, and index-memory SLAs while optimizing NDCG and graded recall via `budgetsearch.search.run`, `Scale`, and `capacity`.
+
+Run all three use cases offline (or emit machine-readable JSON):
+
+```bash
+python -m use_cases
+python -m use_cases --json
+python -m use_cases --case release_rollout_planner --budget 64 --seed 13 --json
+```
+
+## Benchmarks
+
+An offline benchmark harness (`benchmarks/bench_use_cases.py`) measures uncontaminated wall-clock latency (`time.perf_counter`, with scenario setup excluded and warmup outside timing), isolated peak heap allocation (`tracemalloc` with `reset_peak()` in a separate pass), 10-seed ExTS vs UCT solution quality at equal validation budgets, and budget scaling across `32`, `64`, and `96` refinements:
+
+```bash
+python -m benchmarks.bench_use_cases
+python -m benchmarks.bench_use_cases --json --runs 15 --seed 7 --budget 64
+```
+
+Measured locally on Python 3.13 (Windows x64, `--runs 15 --seed 7 --budget 64`, 65 total validation calls per policy, 10-seed quality panel):
+
+| Use Case | ExTS mean (ms) | ExTS p50 (ms) | ExTS p95 (ms) | ExTS ops/s | ExTS Peak (KiB) | UCT mean (ms) | Initial Score | ExTS Avg Score | UCT Avg Score | ExTS/UCT/Tie |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gpu_cluster_placement` | 2.30 | 2.22 | 2.92 | 435.0 | 24.19 | 1.54 | 65.77 | 126.15 | 123.86 | 5 / 4 / 1 |
+| `release_rollout_planner` | 2.91 | 2.88 | 3.33 | 343.3 | 28.79 | 2.06 | 50.48 | 73.83 | 70.13 | 7 / 3 / 0 |
+| `rag_pipeline_tuner` | 33.77 | 34.62 | 36.15 | 29.6 | 46.83 | 31.85 | 47.72 | 78.92 | 76.82 | 6 / 4 / 0 |
+
+Quality scores and win/loss/tie counts are 100% deterministic for a given `--seed` and `--budget`, while latency and throughput vary with local CPU load. When in-memory scoring is very cheap (`gpu_cluster_placement`, `release_rollout_planner`), ExTS spends ~1.4–1.5x more CPU time per search than UCT due to reward re-shaping and virtual sampling; when candidate validation does heavier work (`rag_pipeline_tuner`), search overhead drops to ~1.07x while reaching deeper refinement paths. As in the paper, relative rankings vary by seed and budget rather than guaranteeing a universal win on every seed.
+
 ## Code map
 
 | File | Responsibility |
@@ -71,9 +106,18 @@ The JSON trace is an array of policy reports. Each attempt includes the score sc
 | `budgetsearch/policy.py` | Score scaling, quantiles, branch capacity, ExTS and baseline selection |
 | `budgetsearch/search.py` | Budget loop, proposal and scoring callbacks, backup and reporting |
 | `budgetsearch/__main__.py` | Command-line comparison and JSON trace |
+| `use_cases/__init__.py` | Use-case registry and unified batch runner |
+| `use_cases/_common.py` | Strict input validation and search-tree summary helpers |
+| `use_cases/gpu_cluster_placement.py` | Multi-tenant GPU inference placement scenario and validator |
+| `use_cases/release_rollout_planner.py` | Canary release wave scheduling scenario and DAG/risk validator |
+| `use_cases/rag_pipeline_tuner.py` | SLA-constrained hybrid retrieval pipeline tuner and offline IR scorer |
+| `use_cases/__main__.py` | CLI runner for practical use cases with JSON output |
+| `benchmarks/__init__.py` | Benchmark package marker |
+| `benchmarks/bench_use_cases.py` | Offline latency, memory, multi-seed quality, and budget-scaling benchmarks |
 | `tests/test_policy.py` | Numerical reproduction, shaping, gates and ties |
 | `tests/test_schedule.py` | Invalid appointments and immutable edit behavior |
 | `tests/test_search.py` | Attempt accounting, deepening, repeatability and CLI reports |
+| `tests/test_use_cases.py` | Analytical score, isolated negative constraint, oracle, determinism, and benchmark tests |
 | `requirements.txt` | Runtime dependency policy |
 
 ## Sources and scope
